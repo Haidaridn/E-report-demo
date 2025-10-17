@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Report - Layanan Aspirasi dan Pengaduan Online</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  </head>
+  <body>
+    <!-- 1. Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+          <i class="bi-broadcast me-2"></i>SUARA .NET
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav" 
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#"
+                >Beranda</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#tentang">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#alur-pelaporan">Alur Pelaporan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#profil-instansi">Profil Instansi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#statistik-dinamis">Charts</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#laporan-pengguna">Testimoni</a>
+            </li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <button
+                class="btn btn-outline-light"
+                data-bs-toggle="modal"
+                data-bs-target="#loginModal"
+              >
+                <i class="bi-person-circle me-2"></i> Login
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero-section bg-white text-dark py-5">
+        <div class="container py-5 mt-4">
+          <div class="row align-items-center">
+            
+            <!-- Teks kiri -->
+            <div class="col-md-6 text-md-start text-center">
+              <h1 class="display-5 fw-bold mb-3">Layanan Aspirasi & Pengaduan Online</h1>
+              <p class="mb-4 .fs-5">
+                Sampaikan laporan Anda langsung kepada instansi pemerintah berwenang untuk penanganan yang lebih cepat dan transparan.
+              </p>
+              <a href="#" class="btn-lapor btn-sm fw-bold text-light" data-bs-toggle="modal" data-bs-target="#laporModal">
+                <i class="bi-megaphone-fill me-2"></i> LAPOR!
+              </a>
+            </div>
+            <!-- Gambar kanan -->
+            <div class="col-md-6 mb-4 mb-md-0 text-center">
+              <img src="assets/img/Ilustrasi pelayanan .png" alt="Ilustrasi Lapor" style="max-height: 400px;" />
+            </div>
+
+          </div>
+        </div>
+      </header>
+
+
+    <main>
+      <!-- 3. Tracking Section -->
+      <section class="tracking-section">
+        <div class="container">
+          <div class="tracking-card">
+            <div class="row text-center">
+              <div class="col-12 mb-4">
+                <h2 class="fw-bold">Tracking Laporan</h2>
+                <hr class="w-25 mx-auto" />
+              </div>
+              <div class="col-md-4 mb-3 mb-md-0">
+                <h3 class="display-5 fw-bold text-primary">1.205</h3>
+                <p class="text-muted fs-5">Jumlah Laporan Masuk</p>
+              </div>
+              <div class="col-md-4 mb-3 mb-md-0">
+                <h3 class="display-5 fw-bold text-warning">115</h3>
+                <p class="text-muted fs-5">Laporan Dalam Proses</p>
+              </div>
+              <div class="col-md-4">
+                <h3 class="display-5 fw-bold text-success">1.090</h3>
+                <p class="text-muted fs-5">Laporan Selesai</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+
+      <section id="tentang" class="py-5">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <img
+                src="assets/img/img data anilis.png"
+                alt="Tentang E-Report"
+                class="img-fluid rounded"
+              />
+            </div>
+            <div class="col-md-6">
+              <h2 class="fw-bold mb-3">Tentang E-Report</h2>
+              <p class="text-muted">
+                E-Report adalah platform layanan aspirasi dan pengaduan
+                masyarakat yang bertujuan untuk mempercepat penanganan laporan
+                secara transparan dan efisien. Melalui sistem digital ini,
+                masyarakat dapat menyampaikan keluhan, saran, atau laporan
+                langsung kepada instansi pemerintah yang berwenang.
+              </p>
+              <ul class="list-unstyled mt-3">
+                <li>
+                  <i class="bi-check-circle-fill text-primary me-2"></i>
+                  Terhubung langsung dengan instansi terkait
+                </li>
+                <li>
+                  <i class="bi-check-circle-fill text-primary me-2"></i> Proses
+                  pelaporan yang mudah dan cepat
+                </li>
+                <li>
+                  <i class="bi-check-circle-fill text-primary me-2"></i>
+                  Transparansi dalam penanganan laporan
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Alur Pelaporan Section -->
+      <section id="alur-pelaporan" class="py-5 mt-5">
+        <div class="container text-center">
+          <h2 class="fw-bold">Alur Pelaporan</h2>
+          <p class="lead text-muted mb-5">
+            Ikuti 4 langkah mudah ini untuk membuat laporan.
+          </p>
+          <div class="row g-4">
+            <!-- Step 1 -->
+            <div class="col-md-6 col-lg-3">
+              <div class="alur-icon bg-primary">
+                <i class="bi-pencil-square"></i>
+              </div>
+              <h4 class="fw-bold">1. Tulis Laporan</h4>
+              <p>
+                Tuliskan laporan Anda dengan jelas dan lengkap agar mudah untuk
+                diproses.
+              </p>
+            </div>
+            <!-- Step 2 -->
+            <div class="col-md-6 col-lg-3">
+              <div class="alur-icon bg-warning">
+                <i class="bi-arrow-repeat"></i>
+              </div>
+              <h4 class="fw-bold">2. Proses Verifikasi</h4>
+              <p>
+                Laporan Anda akan diverifikasi oleh petugas untuk
+                ditindaklanjuti.
+              </p>
+            </div>
+            <!-- Step 3 -->
+            <div class="col-md-6 col-lg-3">
+              <div class="alur-icon bg-info">
+                <i class="bi-tools"></i>
+              </div>
+              <h4 class="fw-bold">3. Tindak Lanjut</h4>
+              <p>
+                Instansi berwenang akan melakukan penanganan sesuai dengan
+                laporan.
+              </p>
+            </div>
+            <!-- Step 4 -->
+            <div class="col-md-6 col-lg-3">
+              <div class="alur-icon bg-success">
+                <i class="bi-check2-circle"></i>
+              </div>
+              <h4 class="fw-bold">4. Laporan Selesai</h4>
+              <p>
+                Anda akan mendapatkan notifikasi jika laporan telah selesai
+                ditangani.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Profil Instansi Section -->
+
+    <section id="profil-instansi" class="py-5 mt-5 bg-light">
+      <div class="container">
+        <h2 class="fw-bold text-center mb-4">Profil Instansi Terkait</h2>
+        <p class="text-center text-muted mb-5">
+          Berikut adalah instansi yang bekerja sama dalam penanganan laporan masyarakat.
+        </p>
+        <div class="row g-4">
+
+          <!-- Instansi Card Template -->
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm instansi-card">
+              <div class="card-body text-center">
+                <div class="instansi-icon mb-3">
+                  <img src="assets/img/unknown.png" alt="Logo Dishub" style="height: 60px;" />
+                </div>
+                <h5 class="fw-bold text-dark">Dinas Perhubungan</h5>
+                <p class="text-muted small">
+                  Menangani laporan terkait transportasi, lalu lintas, dan fasilitas jalan umum.
+                </p>
+                <a href="https://dishub.go.id" class="btn btn-sm btn-outline-warning fw-semibold">Kunjungi Website</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm instansi-card">
+              <div class="card-body text-center">
+                <div class="instansi-icon mb-3">
+                  <img src="assets/img/unknown.png" alt="Logo PU" style="height: 60px;" />
+                </div>
+                <h5 class="fw-bold text-dark">Dinas Pekerjaan Umum</h5>
+                <p class="text-muted small">
+                  Bertanggung jawab atas infrastruktur, jalan rusak, dan saluran air.
+                </p>
+                <a href="https://pu.go.id" class="btn btn-sm btn-outline-warning fw-semibold">Kunjungi Website</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm instansi-card">
+              <div class="card-body text-center">
+                <div class="instansi-icon mb-3">
+                  <img src="assets/img/unknown.png" alt="Logo Dinkes" style="height: 60px;" />
+                </div>
+                <h5 class="fw-bold text-dark">Dinas Kesehatan</h5>
+                <p class="text-muted small">
+                  Menangani laporan terkait fasilitas kesehatan dan pelayanan publik.
+                </p>
+                <a href="https://dinkes.go.id" class="btn btn-sm btn-outline-warning fw-semibold">Kunjungi Website</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+      <!-- 4. filter & Statistik Dinamis -->
+
+      <section id="statistik-dinamis" class="py-5 mt-5 bg-light">
+        <div class="container">
+          <h2 class="fw-bold text-center mb-4">Statistik Laporan</h2>
+          <p class="text-center text-muted mb-4">
+            Gunakan filter untuk melihat tren laporan berdasarkan kategori dan
+            status.
+          </p>
+
+          <!-- Filter Form -->
+          <form class="row g-3 mb-4 justify-content-center">
+            <div class="col-md-4">
+              <select class="form-select" id="filterKategori">
+                <option value="semua">Semua Kategori</option>
+                <option value="infrastruktur">Infrastruktur</option>
+                <option value="pelayanan">Pelayanan Publik</option>
+                <option value="kesehatan">Kesehatan</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <select class="form-select" id="filterStatus">
+                <option value="semua">Semua Status</option>
+                <option value="baru">Baru</option>
+                <option value="proses">Dalam Proses</option>
+                <option value="selesai">Selesai</option>
+              </select>
+            </div>
+          </form>
+
+          <!-- Chart Container -->
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <canvas id="chartLaporan" height="100"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Laporan Pengguna -->
+
+    <section id="laporan-pengguna" class="bg-light py-5 mt-5">
+      <div class="container">
+        <h2 class="fw-bold text-center mb-4">Laporan dari Pengguna</h2>
+        <div class="row g-4">
+
+          <!-- Laporan 1 -->
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+              <img src="assets/img/lampujalan.jpg" class="card-img-top" alt="Foto Pelapor">
+              <div class="card-body">
+                <small class="text-muted d-block mb-1"><i class="bi-clock me-1"></i> 12 Oktober 2025, 08:45 WIB</small>
+                <span class="badge bg-warning text-dark mb-2">Laporan Fasilitas Umum</span>
+                <p class="text-muted">
+                  Saya melaporkan kondisi lampu jalan yang mati di area perumahan kami. Sudah lebih dari seminggu tidak diperbaiki dan membuat lingkungan jadi gelap serta rawan kecelakaan.
+                </p>
+                <h6 class="fw-bold text-end">– Rina, Tangerang</h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Laporan 2 -->
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+              <img src="assets/img/laporan.jpg" class="card-img-top" alt="Foto Pelapor">
+              <div class="card-body">
+                <small class="text-muted d-block mb-1"><i class="bi-clock me-1"></i> 10 Oktober 2025, 14:20 WIB</small>
+                <span class="badge bg-danger mb-2">Laporan Pelayanan Publik</span>
+                <p class="text-muted">
+                  Saya mengalami kesulitan saat mengurus dokumen kependudukan di kantor kelurahan. Antrian panjang dan sistem antrean online tidak berfungsi dengan baik.
+                </p>
+                <h6 class="fw-bold text-end">Andi, Bekasi</h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Laporan 3 -->
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+              <img src="assets/img/puskesmas.jpg" class="card-img-top" alt="Foto Pelapor">
+              <div class="card-body">
+                <small class="text-muted d-block mb-1"><i class="bi-clock me-1"></i> 8 Oktober 2025, 17:05 WIB</small>
+                <span class="badge bg-info text-dark mb-2">Laporan Kesehatan</span>
+                <p class="text-muted">
+                  Saya melaporkan kondisi puskesmas yang kekurangan tenaga medis saat jam sibuk. Banyak pasien harus menunggu lama dan tidak mendapat penanganan tepat waktu.
+                </p>
+                <h6 class="fw-bold text-end">– Siti, Depok</h6>
+              </div>
+            </div>
+          </div>
+
+          <a href="laporan-lanjutan.html" class="btn btn-outline-warning fw-bold">
+            <i class="bi-search me-2"></i> Cari Laporan Lebih Banyak
+          </a>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Laporan lebih detail -->
+
+      <section id="laporan-lanjutan" class="py-5 bg-white d-none">
+        <div class="container">
+          <h3 class="fw-bold text-center mb-4">Detail Laporan Tambahan</h3>
+          <div class="row g-4">
+
+            <!-- Card Laporan Tambahan -->
+            <div class="col-md-6">
+              <div class="card shadow-sm h-100">
+                <div class="card-body">
+                  <small class="text-muted d-block mb-1"><i class="bi-clock me-1"></i> 5 Oktober 2025, 10:30 WIB</small>
+                  <span class="badge bg-success mb-2">Status: Sedang Diproses</span>
+                  <p class="mb-1"><strong>Instansi:</strong> Dinas Pekerjaan Umum</p>
+                  <p class="mb-1"><strong>Lokasi:</strong> Jl. Mawar Raya, Tangerang Selatan</p>
+                  <p class="text-muted">
+                    Laporan mengenai saluran air yang tersumbat dan menyebabkan banjir lokal saat hujan deras. Warga sekitar sudah melaporkan sejak minggu lalu.
+                  </p>
+                  <h6 class="fw-bold text-end">– Budi, Ciputat</h6>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tambahkan card lainnya sesuai kebutuhan -->
+
+          </div>
+        </div>
+  </section>
+
+      <!-- 6. Map Section -->
+      <section id="peta-laporan" class="py-5 mt-5 bg-light">
+        <div class="container">
+          <h2 class="fw-bold text-center mb-4">Peta Interaktif Laporan</h2>
+          <p class="text-center text-muted mb-4">
+            Lihat sebaran laporan masyarakat berdasarkan lokasi.
+          </p>
+          <div id="map" style="height: 500px; border-radius: 10px"></div>
+        </div>
+      </section>
+
+      <!-- 5. FAQ Section -->
+
+      <section id="faq" class="py-5 mt-5">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-4">Pertanyaan Umum</h2>
+    <div class="accordion" id="faqAccordion">
+
+      <!-- FAQ 1 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq1">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapse1"
+            aria-expanded="false"
+            aria-controls="collapse1"
+          >
+            Bagaimana cara membuat laporan?
+          </button>
+        </h2>
+        <div
+          id="collapse1"
+          class="accordion-collapse collapse"
+          aria-labelledby="faq1"
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">
+            Klik tombol “LAPOR!”, isi formulir, dan kirim. Laporan akan diverifikasi sebelum ditindaklanjuti.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq2">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapse2"
+            aria-expanded="false"
+            aria-controls="collapse2"
+          >
+            Apakah saya bisa melaporkan secara anonim?
+          </button>
+        </h2>
+        <div
+          id="collapse2"
+          class="accordion-collapse collapse"
+          aria-labelledby="faq2"
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">
+            Ya, Anda dapat memilih untuk tidak mencantumkan identitas. Namun, laporan anonim mungkin memiliki keterbatasan dalam proses verifikasi.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq3">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapse3"
+            aria-expanded="false"
+            aria-controls="collapse3"
+          >
+            Berapa lama laporan saya akan diproses?
+          </button>
+        </h2>
+        <div
+          id="collapse3"
+          class="accordion-collapse collapse"
+          aria-labelledby="faq3"
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">
+            Waktu proses laporan tergantung pada jenis laporan dan instansi terkait. Biasanya laporan diverifikasi dalam 1–3 hari kerja.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq4">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapse4"
+            aria-expanded="false"
+            aria-controls="collapse4"
+          >
+            Apakah data pribadi saya aman?
+          </button>
+        </h2>
+        <div
+          id="collapse4"
+          class="accordion-collapse collapse"
+          aria-labelledby="faq4"
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">
+            Ya, semua data pelapor dilindungi sesuai dengan kebijakan privasi dan tidak akan dibagikan tanpa izin.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq5">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapse5"
+            aria-expanded="false"
+            aria-controls="collapse5"
+          >
+            Bagaimana cara mengetahui status laporan saya?
+          </button>
+        </h2>
+        <div
+          id="collapse5"
+          class="accordion-collapse collapse"
+          aria-labelledby="faq5"
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">
+            Anda dapat mengecek status laporan melalui halaman “Riwayat Laporan” setelah login ke akun Anda.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+      <!-- Chatbot Popup html -->
+      <section id="asisten-virtual" class="py-5 bg-light">
+        <div class="container text-center">
+          <h2 class="fw-bold mb-4">Asisten Virtual</h2>
+          <p class="text-muted mb-4">
+            Butuh bantuan? Gunakan chatbot kami untuk bertanya seputar
+            pelaporan, status laporan, atau cara menggunakan platform E-Report.
+          </p>
+          <button class="btn btn-warning btn-lg" onclick="openChatbot()">
+            <i class="bi-robot me-2"></i> Buka Chatbot
+          </button>
+        </div>
+      </section>
+
+      <div id="chatbot-popup" class="chatbot-popup">
+        <div class="chatbot-header bg-warning">
+          <h5 class="mb-0">Asisten E-Report</h5>
+          <button onclick="closeChatbot()" class="btn-close"></button>
+        </div>
+        <div class="chatbot-body">
+          <p><strong>Bot:</strong> Halo! Ada yang bisa saya bantu?</p>
+          <!-- Simulasi percakapan -->
+          <div id="chatbot-messages"></div>
+          <input
+            type="text"
+            id="chatbot-input"
+            class="form-control mt-3"
+            placeholder="Ketik pertanyaan Anda..."
+            onkeypress="handleChat(event)"
+          />
+        </div>
+      </div>
+
+    <!-- Modal Login -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg border-0">
+          <div class="modal-header bg-warning text-dark rounded-top-4">
+            <h5 class="modal-title fw-bold" id="loginModalLabel">
+              <i class="bi-person-circle me-2"></i> Masuk ke E-Report
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body px-4 py-3">
+            <form>
+              <div class="mb-3">
+                <label for="emailLogin" class="form-label fw-semibold">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi-envelope"></i></span>
+                  <input type="email" class="form-control" id="emailLogin" placeholder="nama@email.com" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="passwordLogin" class="form-label fw-semibold">Kata Sandi</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi-lock"></i></span>
+                  <input type="password" class="form-control" id="passwordLogin" placeholder="••••••••" required>
+                </div>
+              </div>
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-warning fw-bold text-dark">
+                  <i class="bi-box-arrow-in-right me-2"></i> Masuk
+                </button>
+              </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="text-center my-3 text-muted">atau masuk dengan</div>
+
+            <!-- Login Eksternal -->
+            <div class="d-grid gap-2">
+              <button class="btn btn-outline-dark">
+                <i class="bi-google me-2 text-danger"></i> Google
+              </button>
+              <button class="btn btn-outline-dark">
+                <i class="bi-facebook me-2 text-primary"></i> Facebook
+              </button>
+              <button class="btn btn-outline-dark">
+                <i class="bi-github me-2"></i> GitHub
+              </button>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-center bg-light rounded-bottom-4">
+            <small class="text-muted">Belum punya akun? <a href="#" class="text-warning fw-semibold">Daftar di sini</a></small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal LAPOR -->
+    <div class="modal fade" id="laporModal" tabindex="-1" aria-labelledby="laporModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content rounded-4 shadow-lg border-0">
+          <div class="modal-header bg-warning text-dark rounded-top-4">
+            <h5 class="modal-title fw-bold" id="laporModalLabel">
+              <i class="bi-megaphone-fill me-2"></i> Formulir Pengaduan Masyarakat
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body px-4 py-3">
+            <form>
+              <div class="mb-3">
+                <label for="namaPelapor" class="form-label fw-semibold">Nama Lengkap</label>
+                <input type="text" class="form-control" id="namaPelapor" placeholder="Nama Anda" required>
+              </div>
+              <div class="mb-3">
+                <label for="emailPelapor" class="form-label fw-semibold">Email</label>
+                <input type="email" class="form-control" id="emailPelapor" placeholder="email@domain.com" required>
+              </div>
+              <div class="mb-3">
+                <label for="kategoriLaporan" class="form-label fw-semibold">Kategori Laporan</label>
+                <select class="form-select" id="kategoriLaporan" required>
+                  <option selected disabled>Pilih kategori</option>
+                  <option>Pelanggaran</option>
+                  <option>Korupsi</option>
+                  <option>Pelayanan Publik</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="isiLaporan" class="form-label fw-semibold">Isi Laporan</label>
+                <textarea class="form-control" id="isiLaporan" rows="4" placeholder="Tuliskan laporan Anda..." required></textarea>
+              </div>
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-warning fw-bold text-dark">
+                  <i class="bi-send-fill me-2"></i> Kirim Laporan
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer justify-content-center bg-light rounded-bottom-4">
+            <small class="text-muted">Laporan Anda akan diproses oleh instansi terkait secara transparan dan cepat.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+      <div class="container">
+        <div class="row gy-4">
+
+          <!-- Brand & Deskripsi -->
+          <div class="col-md-4 text-center text-md-start">
+            <h5 class="fw-bold mb-3"><i class="bi-shield-check me-2"></i>E-REPORT</h5>
+            <p class="small text-light">
+              Platform pelaporan masyarakat yang cepat, transparan, dan terintegrasi dengan instansi pemerintah terkait.
+            </p>
+            <p class="small text-light mb-0">Alamat: Jl. Aspirasi No. 123, Tangerang Selatan, Banten</p>
+            <p class="small text-light">Email: <a href="mailto:info@e-report.id" class="text-warning">info@e-report.id</a></p>
+          </div>
+
+          <!-- Navigasi Cepat -->
+          <div class="col-md-4 text-center">
+            <h6 class="fw-bold mb-3">Navigasi</h6>
+            <ul class="list-unstyled">
+              <li><a href="#tentang" class="text-white text-decoration-none">Tentang</a></li>
+              <li><a href="#alur-pelaporan" class="text-white text-decoration-none">Alur Pelaporan</a></li>
+              <li><a href="#profil-instansi" class="text-white text-decoration-none">Instansi</a></li>
+              <li><a href="#faq" class="text-white text-decoration-none">FAQ</a></li>
+              <li><a href="#testimoni" class="text-white text-decoration-none">Testimoni</a></li>
+            </ul>
+          </div>
+
+          <!-- Sosial Media -->
+          <div class="col-md-4 text-center text-md-end">
+            <h6 class="fw-bold mb-3">Ikuti Kami</h6>
+            <div class="d-flex justify-content-center justify-content-md-end gap-3">
+              <a href="#" class="text-white social-icon" title="Twitter"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="text-white social-icon" title="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="text-white social-icon" title="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="text-white social-icon" title="GitHub"><i class="bi bi-github"></i></a>
+              <a href="#" class="text-white social-icon" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <hr class="border-light my-4">
+        <div class="text-center small text-light">
+          &copy; 2025 <strong>E-Report</strong>. Semua Hak Cipta Dilindungi. Dibuat dengan ❤️ oleh tim kreatif kami.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Chart.js for Statistik Dinamis Section -->
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      const ctx = document.getElementById("chartLaporan").getContext("2d");
+
+      // Data dummy awal
+      let chartData = {
+        labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
+        datasets: [
+          {
+            label: "Jumlah Laporan",
+            data: [120, 150, 180, 90, 200, 170],
+            backgroundColor: "rgba(54, 162, 235, 0.6)",
+            borderColor: "rgba(54, 162, 235, 1)",
+            borderWidth: 1,
+          },
+        ],
+      };
+
+      const laporanChart = new Chart(ctx, {
+        type: "bar",
+        data: chartData,
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+            },
+          },
+        },
+      });
+
+      // Event listener untuk filter (simulasi)
+      document
+        .getElementById("filterKategori")
+        .addEventListener("change", updateChart);
+      document
+        .getElementById("filterStatus")
+        .addEventListener("change", updateChart);
+
+      function updateChart() {
+        const kategori = document.getElementById("filterKategori").value;
+        const status = document.getElementById("filterStatus").value;
+
+        // Simulasi update data berdasarkan filter
+        if (kategori === "infrastruktur" && status === "baru") {
+          laporanChart.data.datasets[0].data = [30, 40, 50, 20, 60, 45];
+        } else if (kategori === "kesehatan" && status === "selesai") {
+          laporanChart.data.datasets[0].data = [10, 15, 20, 5, 25, 18];
+        } else {
+          laporanChart.data.datasets[0].data = [120, 150, 180, 90, 200, 170];
+        }
+
+        laporanChart.update();
+      }
+    </script>
+
+    <!-- Leaflet JS for Map section -->
+    <script>
+      // Inisialisasi peta
+      const map = L.map("map").setView([-6.29, 106.72], 11); // Koordinat Tangerang Selatan
+
+      // Tambahkan tile layer
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(map);
+
+      // Contoh marker laporan
+      const laporanData = [
+        {
+          lokasi: [-6.304, 106.735],
+          judul: "Jalan Rusak",
+          deskripsi: "Jalan berlubang di depan sekolah SMK Negeri 2.",
+        },
+        {
+          lokasi: [-6.295, 106.715],
+          judul: "Lampu Lalu Lintas Mati",
+          deskripsi: "Lampu mati di perempatan Bintaro.",
+        },
+      ];
+
+      // Tambahkan marker ke peta
+      laporanData.forEach((laporan) => {
+        L.marker(laporan.lokasi)
+          .addTo(map)
+          .bindPopup(
+            `<strong>${laporan.judul}</strong><br>${laporan.deskripsi}`
+          );
+      });
+    </script>
+
+    <!-- Custom JS for Navbar Scroll Effect -->
+    <script>
+      const nav = document.querySelector(".navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          nav.classList.add("scrolled");
+        } else {
+          nav.classList.remove("scrolled");
+        }
+      });
+    </script>
+    <!-- Chatbot Popup Script -->
+
+    <script>
+      function openChatbot() {
+        document.getElementById("chatbot-popup").style.display = "block";
+      }
+
+      function closeChatbot() {
+        document.getElementById("chatbot-popup").style.display = "none";
+      }
+
+      function handleChat(e) {
+        if (e.key === "Enter") {
+          const input = document.getElementById("chatbot-input");
+          const message = input.value;
+          if (message.trim() !== "") {
+            const messages = document.getElementById("chatbot-messages");
+            messages.innerHTML += `<p><strong>Anda:</strong> ${message}</p>`;
+            // Simulasi respons bot
+            messages.innerHTML += `<p><strong>Bot:</strong> Terima kasih! Untuk pelaporan, klik tombol LAPOR di halaman utama.</p>`;
+            input.value = "";
+          }
+        }
+      }
+      //
+    </script>
+
+    <!-- Funsi untuk memanggil section laporan lebih -->
+
+    <script>
+      document.getElementById("btnLihatLebih").addEventListener("click", function () {
+        const section = document.getElementById("laporan-lanjutan");
+        section.classList.remove("d-none");
+        section.scrollIntoView({ behavior: "smooth" });
+      });
+    </script>
+
+  </body>
+</html>

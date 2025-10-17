@@ -1,0 +1,51 @@
+/* Menggunakan font Inter untuk seluruh halaman */
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Hero Section Styling */
+.hero-section {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #f9d423, #ff4e50, #ff6e7f, #fbc531);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  transition: background 0.5s ease;
+}
+
+/* Animasi perpindahan warna */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-bg {
+  background: linear-gradient(to right, #f9d423, #ff4e50);
+  background-size: cover;
+  opacity: 0.9;
+  z-index: -1;
+}
+
+/* Navbar Styling */
+.navbar {
+  transition: background-color 0.3s ease-in-out;
+}
+
+.navbar.scrolled {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(5px);
+}
+
+/* filter styling */
+
+#filterKategori {
+  border: 2px solid #ffc107;
+  background-color: #fff8e1;
+}
